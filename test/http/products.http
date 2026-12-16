@@ -1,6 +1,7 @@
 ### Prodotto con foto
 POST http://localhost:3000/api/products
 Content-Type: multipart/form-data; boundary=conf
+Authorization: Bearer <token>
 
 --conf
 Content-Disposition: form-data; name="name"
@@ -20,6 +21,7 @@ Content-Type: image/png
 ### Prodotto senza foto
 POST http://localhost:3000/api/products
 Content-Type: multipart/form-data; boundary=conf
+Authorization: Bearer <token>
 
 --conf
 Content-Disposition: form-data; name="name"
@@ -30,7 +32,7 @@ Tinta
 ### Quantità non valida (atteso 400)
 POST http://localhost:3000/api/products
 Content-Type: multipart/form-data; boundary=conf
-
+Authorization: Bearer <token>
 --conf
 Content-Disposition: form-data; name="name"
 
@@ -44,10 +46,20 @@ abc
 ### Senza nome (atteso 400)
 POST http://localhost:3000/api/products
 Content-Type: multipart/form-data; boundary=conf
-
+Authorization: Bearer <token>
 --conf
 Content-Disposition: form-data; name="quantity"
 
 5
 --conf--
-  
+
+### Prodotto Senza foto e Senza token (atteso 401)
+POST http://localhost:3000/api/products
+Content-Type: multipart/form-data; boundary=conf
+
+
+--conf
+Content-Disposition: form-data; name="name"
+
+Tinta
+--conf--
