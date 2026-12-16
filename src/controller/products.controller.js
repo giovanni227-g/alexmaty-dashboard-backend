@@ -13,3 +13,13 @@ export async function store(req, res) {
   })
   res.status(201).json(newProduct)
 }
+export async function update(req, res) {
+  const productId = Number(req.params.id)
+  const { name, brand, quantity } = req.body
+  const image = req.file?.filename
+  const updatedProduct = await prisma.product.update({
+    where: { id: productId },
+    data: { name, brand, image, quantity: quantity ? Number(quantity) : undefined }
+  })
+  res.json(updatedProduct)
+}

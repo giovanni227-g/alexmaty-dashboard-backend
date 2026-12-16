@@ -63,3 +63,19 @@ Content-Disposition: form-data; name="name"
 
 Tinta
 --conf--
+
+### Modifica prodotto (atteso 200)
+PATCH http://localhost:3000/api/products/1
+Content-Type: multipart/form-data; boundary=conf
+Authorization: Bearer <token>
+
+--conf
+Content-Disposition: form-data; name="name"
+
+Shampoo nuovo
+--conf
+Content-Disposition: form-data; name="image"; filename="photo.png"
+Content-Type: image/png
+
+< /Users/giovannizattera/Desktop/photo.png
+--conf--

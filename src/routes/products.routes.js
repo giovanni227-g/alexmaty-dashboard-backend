@@ -1,11 +1,13 @@
 import express from 'express'
 import upload from '../middleware/upload.js'
-import { store } from '../controller/products.controller.js'
+import { store, update } from '../controller/products.controller.js'
 import { validateProduct } from '../middleware/products.validation.js'
-import { checkJwt, isOwner } from '../middleware/auth.js'
+import { checkJwt } from '../middleware/auth.js'
 
 const router = express.Router()
 
 router.post('/', checkJwt, upload.single('image'), validateProduct, store)
+
+router.patch('/:id', checkJwt, upload.single('image'), update)
 
 export default router
