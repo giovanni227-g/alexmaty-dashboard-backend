@@ -1,0 +1,28 @@
+### Prodotto con foto
+POST http://localhost:3000/api/products
+Content-Type: multipart/form-data; boundary=conf
+
+--conf
+Content-Disposition: form-data; name="name"
+
+Shampoo
+--conf
+Content-Disposition: form-data; name="quantity"
+
+5
+--conf
+Content-Disposition: form-data; name="image"; filename="photo.png"
+Content-Type: image/png
+
+< /Users/giovannizattera/Desktop/photo.png
+--conf--
+
+### Prodotto senza foto
+POST http://localhost:3000/api/products
+Content-Type: multipart/form-data; boundary=conf
+
+--conf
+Content-Disposition: form-data; name="name"
+
+Tinta
+--conf--

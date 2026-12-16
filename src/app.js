@@ -2,11 +2,15 @@ import express from 'express'
 import servicesRouter from './routes/services.routes.js'
 import cors from 'cors'
 import clientsRouter from './routes/clients.routes.js'
+import productsRouter from './routes/products.routes.js'
+
 const app = express() // Crea l'app Express su cui registriamo middleware e rotte
 
 app.use(cors()) // Permette fetching tra BE e FE
 
 app.use(express.json()) // Converte il body JSON della richiesta in req.body, così i controller possono leggerlo
+
+app.use('/uploads', express.static('uploads')) //Permette di vedere la cartella dal browser
 
 // Rotta base che conferma che l'API è attiva
 app.get('/', (req, res) => {
@@ -17,7 +21,7 @@ app.use('/api/services', servicesRouter) // Inoltra le richieste /api/services a
 
 // Va prima del 404 generico: Express legge dall'alto e si ferma al primo che risponde
 app.use('/api/clients', clientsRouter) // Inoltra le richieste di /api/clients al router dei clienti
-
+app.use('/api/products', productsRouter) // prima del 404 generico
 app.use((req, res) => {
   res.status(404).send('Rotta non trovata') // Se nessuna rotta precedente risponde, restituisce 404
 })

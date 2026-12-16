@@ -32,3 +32,12 @@ model Client {
   note      String?  @db.Text
   createdAt DateTime @default(now())
 }
+
+model Product {
+  id        Int      @id @default(autoincrement())
+  name      String
+  brand     String?
+  quantity  Int      @default(0)
+  image     String?
+  createdAt DateTime @default(now())
+}
