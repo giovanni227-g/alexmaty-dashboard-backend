@@ -26,3 +26,28 @@ Content-Disposition: form-data; name="name"
 
 Tinta
 --conf--
+
+### Quantità non valida (atteso 400)
+POST http://localhost:3000/api/products
+Content-Type: multipart/form-data; boundary=conf
+
+--conf
+Content-Disposition: form-data; name="name"
+
+Tinta
+--conf
+Content-Disposition: form-data; name="quantity"
+
+abc
+--conf--
+
+### Senza nome (atteso 400)
+POST http://localhost:3000/api/products
+Content-Type: multipart/form-data; boundary=conf
+
+--conf
+Content-Disposition: form-data; name="quantity"
+
+5
+--conf--
+  
