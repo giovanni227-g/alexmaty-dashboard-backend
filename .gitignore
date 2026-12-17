@@ -8,4 +8,5 @@ generated/prisma/
 coverage/
 dist/
 STUDIO.md
-uploads/
+uploads/*
+!uploads/.gitkeep
