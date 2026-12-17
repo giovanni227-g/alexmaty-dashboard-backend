@@ -9,3 +9,14 @@ export function validateProduct(req, res, next) {
   }
   next()
 }
+export function validateProductUpdate(req, res, next) {
+  const { name, quantity } = req.body ?? {}
+  if (name !== undefined && name.trim() === '') {
+    // Il name è facoltativo nella PATCH, ma se presente deve essere una stringa non vuota
+    return res.status(400).json({ error: 'Il nome non può essere vuoto' })
+  }
+  if (quantity !== undefined && Number.isNaN(Number(quantity))) {
+    return res.status(400).json({ error: 'La quantità è un numero' })
+  }
+  next()
+}
