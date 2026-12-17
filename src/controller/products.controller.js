@@ -1,5 +1,10 @@
 import prisma from '../lib/prisma.js'
 
+export async function index(req, res) {
+  const products = await prisma.product.findMany()
+  res.json(products)
+}
+
 export async function store(req, res) {
   const { name, brand, quantity } = req.body
   const image = req.file?.filename // puo essere undefined grazie al ? e procedere con l'esecuzione
